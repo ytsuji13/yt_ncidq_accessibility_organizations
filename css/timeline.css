@@ -1,0 +1,205 @@
+/* ============================================================
+   timeline.css — D3 Timeline Visualization Styles
+   ============================================================ */
+
+/* Timeline container */
+#timeline-svg-container {
+  position: relative;
+  margin-top: 1rem;
+}
+
+#timeline-svg-container svg {
+  cursor: grab;
+}
+
+#timeline-svg-container svg:active {
+  cursor: grabbing;
+}
+
+/* Swim lane backgrounds */
+.swim-lane {
+  opacity: 0.5;
+}
+
+.swim-lane-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  fill: var(--text-muted);
+}
+
+/* Axis styling */
+.timeline-axis .domain {
+  stroke: var(--border);
+}
+
+.timeline-axis .tick line {
+  stroke: var(--border);
+}
+
+.timeline-axis .tick text {
+  font-family: var(--font-body);
+  font-size: 12px;
+  fill: var(--text-secondary);
+}
+
+/* Event markers */
+.event-marker {
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+
+.event-marker:hover .marker-circle,
+.event-marker:focus-visible .marker-circle {
+  stroke-width: 3;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.marker-circle {
+  transition: stroke-width 150ms ease, filter 150ms ease, r 150ms ease;
+}
+
+.marker-circle.highlight-pulse {
+  animation: marker-pulse 1.5s ease-out;
+}
+
+@keyframes marker-pulse {
+  0% { r: 8; opacity: 1; }
+  50% { r: 16; opacity: 0.4; }
+  100% { r: 8; opacity: 1; }
+}
+
+/* Duration bars (for events spanning a period) */
+.duration-bar {
+  cursor: pointer;
+  opacity: 0.3;
+  transition: opacity 150ms ease;
+}
+
+.duration-bar:hover {
+  opacity: 0.5;
+}
+
+/* Event labels */
+.event-label {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  fill: var(--text-primary);
+  pointer-events: none;
+}
+
+.event-year-label {
+  font-family: var(--font-body);
+  font-size: 9px;
+  fill: var(--text-muted);
+  pointer-events: none;
+}
+
+/* Connection lines (e.g., adoption lag) */
+.connection-line {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  opacity: 0.5;
+}
+
+.connection-label {
+  font-family: var(--font-body);
+  font-size: 9px;
+  fill: var(--color-law);
+  font-weight: 500;
+  font-style: italic;
+}
+
+/* Legend */
+.timeline-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--border-light);
+  border-radius: 8px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.legend-circle {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid;
+  flex-shrink: 0;
+}
+
+.legend-line {
+  width: 20px;
+  height: 0;
+  border-top: 2px;
+  flex-shrink: 0;
+}
+
+/* Filtered out state */
+.event-marker.filtered-out,
+.duration-bar.filtered-out {
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.event-label.filtered-out,
+.event-year-label.filtered-out {
+  opacity: 0;
+}
+
+/* Dimmed state (when another event is selected) */
+.event-marker.dimmed {
+  opacity: 0.2;
+}
+
+/* Timeline detail panel specifics */
+#timeline-detail-panel .detail-year {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+  letter-spacing: -0.02em;
+}
+
+#timeline-detail-panel .detail-orgs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-bottom: 0.75rem;
+}
+
+#timeline-detail-panel .detail-related {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+#timeline-detail-panel .detail-related-title {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+/* Responsive: vertical timeline on mobile */
+@media (max-width: 768px) {
+  #timeline-svg-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}

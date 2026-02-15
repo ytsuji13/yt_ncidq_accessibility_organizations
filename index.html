@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Architecture of Inclusion | U.S. Accessibility Standards</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/timeline.css">
+  <link rel="stylesheet" href="css/diagram.css">
+</head>
+<body>
+
+  <!-- STICKY NAVIGATION -->
+  <nav id="main-nav">
+    <div class="nav-logo">Architecture of Inclusion</div>
+    <ul class="nav-links">
+      <li><a href="#hero" data-section="hero">Home</a></li>
+      <li><a href="#timeline" data-section="timeline">Timeline</a></li>
+      <li><a href="#organizations" data-section="organizations">Organizations</a></li>
+      <li><a href="#document-flow" data-section="document-flow">Document Flow</a></li>
+      <li><a href="#concepts" data-section="concepts">Key Concepts</a></li>
+    </ul>
+  </nav>
+
+  <!-- SECTION 1: HERO / INTRO -->
+  <section id="hero" class="section">
+    <h1 class="animate-in">The Architecture of Inclusion</h1>
+    <p class="subtitle animate-in">Understanding where U.S. accessibility design criteria and requirements come from</p>
+
+    <div class="hero-cards animate-in">
+      <div class="hero-card federal">
+        <h3>Federal Civil Rights</h3>
+        <p>Static system led by DOJ and the Access Board. Enforced via litigation and complaints. Updates infrequently (decadal timelines).</p>
+        <div class="card-orgs">
+          <span class="org-badge" style="background: var(--color-access-board)">Access Board</span>
+          <span class="org-badge" style="background: var(--color-doj)">DOJ</span>
+          <span class="org-badge" style="background: var(--color-hud)">HUD</span>
+        </div>
+      </div>
+
+      <div class="gap-indicator">
+        <span class="gap-arrow">&harr;</span>
+        <span class="gap-label">Compliance Gap</span>
+      </div>
+
+      <div class="hero-card private">
+        <h3>Private Model Codes</h3>
+        <p>Dynamic system led by ICC and ANSI. Enforced via local permitting and inspection. Updates frequently (3&ndash;5 year cycles).</p>
+        <div class="card-orgs">
+          <span class="org-badge" style="background: var(--color-icc)">ICC</span>
+          <span class="org-badge" style="background: var(--color-ansi)">ANSI</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="#timeline" class="scroll-cue">Explore the Timeline &darr;</a>
+  </section>
+
+  <!-- SECTION 2: INTERACTIVE TIMELINE -->
+  <section id="timeline" class="section">
+    <div class="section-inner">
+      <h2 class="animate-in">Historical Timeline: 1961&ndash;2024</h2>
+      <p class="section-intro animate-in">Six decades of accessibility legislation, standards development, and governance evolution. Events are organized into two parallel tracks: the Federal Civil Rights system and the Private Model Code system.</p>
+
+      <div id="timeline-controls" class="filter-controls animate-in">
+        <!-- Populated by timeline.js -->
+      </div>
+
+      <div id="timeline-svg-container" class="svg-container animate-in">
+        <!-- D3 renders here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: ORGANIZATION RELATIONSHIP DIAGRAM -->
+  <section id="organizations" class="section">
+    <div class="section-inner">
+      <h2 class="animate-in">The Governance Ecosystem</h2>
+      <p class="section-intro animate-in">Six organizations across two parallel systems produce the accessibility requirements that shape the built environment. Click any organization to learn more about its role.</p>
+
+      <div id="org-diagram-container" class="svg-container animate-in">
+        <!-- D3 renders here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: DOCUMENT FLOW DIAGRAM -->
+  <section id="document-flow" class="section">
+    <div class="section-inner">
+      <h2 class="animate-in">How a Requirement Becomes Law</h2>
+      <p class="section-intro animate-in">From scientific research to enforceable building code: three parallel tracks show how accessibility requirements move through the governance system.</p>
+
+      <div id="flow-diagram-container" class="svg-container animate-in">
+        <!-- D3 renders here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: KEY CONCEPTS -->
+  <section id="concepts" class="section">
+    <div class="section-inner">
+      <h2 class="animate-in">Key Concepts</h2>
+      <p class="section-intro animate-in">Essential ideas for understanding the accessibility standards landscape.</p>
+
+      <div id="concepts-grid" class="animate-in stagger-children">
+        <!-- Populated by concepts.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.8rem; border-top: 1px solid var(--border);">
+    <p>Source data from research reports on U.S. accessibility standards governance. For educational use by architecture and interior design students.</p>
+  </footer>
+
+  <!-- DETAIL PANELS (shared, positioned fixed) -->
+  <div id="timeline-detail-panel" class="detail-panel">
+    <button class="detail-panel-close" aria-label="Close panel">&times;</button>
+    <div class="detail-panel-content"></div>
+  </div>
+
+  <div id="org-detail-panel" class="detail-panel">
+    <button class="detail-panel-close" aria-label="Close panel">&times;</button>
+    <div class="detail-panel-content"></div>
+  </div>
+
+  <!-- TOOLTIP (shared) -->
+  <div id="shared-tooltip" class="tooltip">
+    <div class="tooltip-title"></div>
+    <div class="tooltip-year"></div>
+    <div class="tooltip-desc"></div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="lib/d3.v7.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/orgDiagram.js"></script>
+  <script src="js/documentFlow.js"></script>
+  <script src="js/concepts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

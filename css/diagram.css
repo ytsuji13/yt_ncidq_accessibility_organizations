@@ -1,0 +1,422 @@
+/* ============================================================
+   diagram.css — Organization Diagram & Document Flow Styles
+   ============================================================ */
+
+/* --------------------------------------------------
+   Organization Diagram
+   -------------------------------------------------- */
+#org-diagram-container {
+  position: relative;
+  margin-top: 1rem;
+}
+
+/* System background regions */
+.system-region {
+  opacity: 0.6;
+  transition: opacity var(--transition-normal);
+}
+
+.system-region-label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.5;
+}
+
+/* Organization nodes */
+.org-node {
+  cursor: pointer;
+}
+
+.org-node-rect {
+  transition: stroke-width 150ms ease, filter 150ms ease;
+}
+
+.org-node:hover .org-node-rect,
+.org-node:focus-visible .org-node-rect {
+  stroke-width: 3;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.15));
+}
+
+.org-node.dimmed {
+  opacity: 0.15;
+  transition: opacity 200ms ease;
+}
+
+.org-node.dimmed .org-node-rect {
+  filter: none;
+}
+
+.org-node-name {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--text-primary);
+  pointer-events: none;
+}
+
+.org-node-role {
+  font-family: var(--font-body);
+  font-size: 10px;
+  fill: var(--text-secondary);
+  pointer-events: none;
+}
+
+.org-node-type-badge {
+  font-family: var(--font-body);
+  font-size: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+
+/* Historical node (CABO) */
+.org-node.historical .org-node-rect {
+  stroke-dasharray: 6 3;
+  opacity: 0.7;
+}
+
+.org-node.historical .org-node-name,
+.org-node.historical .org-node-role {
+  opacity: 0.6;
+}
+
+/* Edges */
+.org-edge {
+  fill: none;
+  stroke-width: 1.5;
+  transition: stroke-width 200ms ease, opacity 200ms ease;
+}
+
+.org-edge.dimmed {
+  opacity: 0.08;
+}
+
+.org-edge.highlighted {
+  stroke-width: 3;
+}
+
+.org-edge-animated {
+  stroke-dasharray: 8 4;
+  animation: dash-flow 1s linear infinite;
+}
+
+@keyframes dash-flow {
+  to { stroke-dashoffset: -12; }
+}
+
+.org-edge-label {
+  font-family: var(--font-body);
+  font-size: 9px;
+  fill: var(--text-secondary);
+  pointer-events: none;
+  font-weight: 500;
+}
+
+.org-edge-label.highlighted {
+  font-size: 10px;
+  fill: var(--text-primary);
+  font-weight: 600;
+}
+
+/* Arrowhead markers */
+.edge-arrowhead {
+  fill: var(--text-muted);
+}
+
+/* Org detail panel specifics */
+#org-detail-panel .org-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-right: 2.5rem;
+}
+
+#org-detail-panel .org-color-swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+#org-detail-panel .org-detail-outputs {
+  margin-top: 1rem;
+}
+
+#org-detail-panel .org-detail-outputs h4 {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+#org-detail-panel .output-list {
+  list-style: none;
+  padding: 0;
+}
+
+#org-detail-panel .output-list li {
+  font-size: 0.85rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-primary);
+}
+
+#org-detail-panel .output-list li:last-child {
+  border-bottom: none;
+}
+
+#org-detail-panel .org-detail-jurisdiction {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: var(--border-light);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+#org-detail-panel .org-detail-jurisdiction strong {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+/* --------------------------------------------------
+   Document Flow Diagram
+   -------------------------------------------------- */
+#flow-diagram-container {
+  position: relative;
+  margin-top: 1rem;
+}
+
+/* Track lanes */
+.flow-lane {
+  opacity: 0.5;
+}
+
+.flow-lane-label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.6;
+}
+
+/* Step nodes */
+.flow-step {
+  cursor: pointer;
+  transition: opacity 200ms ease;
+}
+
+.flow-step-rect {
+  transition: stroke-width 150ms ease, filter 150ms ease;
+}
+
+.flow-step:hover .flow-step-rect {
+  stroke-width: 2.5;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.12));
+}
+
+.flow-step.dimmed {
+  opacity: 0.15;
+}
+
+.flow-step-label {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  fill: var(--text-primary);
+  pointer-events: none;
+}
+
+.flow-step-org {
+  font-family: var(--font-body);
+  font-size: 8px;
+  fill: #fff;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* Step type indicators */
+.flow-step.type-input .flow-step-rect { stroke-dasharray: none; }
+.flow-step.type-enforcement .flow-step-rect { stroke-dasharray: 4 2; }
+
+/* Flow arrows */
+.flow-arrow {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+  marker-end: url(#flow-arrowhead);
+}
+
+.flow-arrow.highlighted {
+  stroke-width: 2.5;
+  stroke: var(--text-primary);
+}
+
+/* Cross-track connections */
+.cross-track-line {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 3;
+  opacity: 0.5;
+}
+
+.cross-track-line.highlighted {
+  opacity: 1;
+  stroke-width: 2;
+  stroke: var(--color-milestone);
+}
+
+.cross-track-label {
+  font-family: var(--font-body);
+  font-size: 9px;
+  fill: var(--color-milestone);
+  font-weight: 500;
+  font-style: italic;
+  pointer-events: none;
+}
+
+/* Scroll-triggered reveal animation */
+.flow-step,
+.flow-arrow,
+.cross-track-line,
+.cross-track-label {
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.flow-step.revealed,
+.flow-arrow.revealed,
+.cross-track-line.revealed,
+.cross-track-label.revealed {
+  opacity: 1;
+}
+
+.flow-step.dimmed.revealed {
+  opacity: 0.15;
+}
+
+/* --------------------------------------------------
+   Concepts Grid
+   -------------------------------------------------- */
+#concepts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.concept-card {
+  background: var(--surface);
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow var(--transition-normal), transform var(--transition-normal);
+  border-left: 4px solid;
+}
+
+.concept-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-1px);
+}
+
+.concept-card.expanded {
+  grid-column: 1 / -1;
+  cursor: default;
+}
+
+.concept-card-header {
+  padding: 1.25rem 1.5rem;
+}
+
+.concept-card-header h3 {
+  font-size: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.concept-card-header .concept-short {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.concept-card-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+  padding: 0 1.5rem;
+}
+
+.concept-card.expanded .concept-card-body {
+  max-height: 600px;
+  padding: 0 1.5rem 1.5rem;
+}
+
+.concept-full-desc {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.concept-examples {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 1rem;
+}
+
+.concept-examples li {
+  font-size: 0.825rem;
+  padding: 0.4rem 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--border);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.concept-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.concept-related-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.6rem;
+  background: var(--border-light);
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border: none;
+  font-family: var(--font-body);
+  transition: all var(--transition-fast);
+}
+
+.concept-related-link:hover {
+  background: var(--border);
+  color: var(--text-primary);
+}
+
+/* Responsive: single column */
+@media (max-width: 768px) {
+  #concepts-grid {
+    grid-template-columns: 1fr;
+  }
+}
